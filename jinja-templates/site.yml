@@ -5,7 +5,7 @@
 
   vars:
     website_name: "My Website"
-    server_ip: "192.168.1.100"
+    server_ip: "172.31.19.249"
     environment: "Production"
 
   tasks:
