@@ -1,0 +1,30 @@
+---
+- name: Configure Apache web server
+  hosts: webservers
+  become: yes
+
+  vars:
+    website_name: "My Website"
+    server_ip: "192.168.1.100"
+    environment: "Production"
+
+  tasks:
+    - name: Install Apache
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+
+    - name: Copy Jinja2 template
+      template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Start Apache
+      service:
+        name: apache2
+        state: started
+        enabled: yes
